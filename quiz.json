@@ -1,0 +1,542 @@
+[
+ {
+  "id": 1,
+  "question": "Je wilt groenten en fruit kopen in de buurtwinkel die ongeveer 500 meter van je huis is gelegen. Hoe ga je naar de winkel?",
+  "options": [
+   "Met de bus.",
+   "Met de auto.",
+   "Te voet."
+  ],
+  "correct": 2,
+  "explanation": "Afstanden tot 1 kilometer kan je gemakkelijk te voet afleggen. Tussen 1 en 10 kilometer kies je best voor de fiets, en vanaf 10 kilometer het openbaar vervoer of de auto."
+ },
+ {
+  "id": 2,
+  "question": "Je organiseert een bezoek aan de stad Gent met een 15-tal vrienden. Jullie vertrekken vanuit Brussel. Welk vervoersmiddel gebruik je best?",
+  "options": [
+   "De auto.",
+   "De trein.",
+   "De fiets."
+  ],
+  "correct": 1,
+  "explanation": "De trein is in dit geval de beste keuze. Het heeft ook als voordeel dat je ook geen parkeerproblemen hebt."
+ },
+ {
+  "id": 3,
+  "question": "Als bestuurder moet je altijd kunnen stoppen voor een te voorziene hindernis. Wat is een te voorziene hindernis?",
+  "options": [
+   "Overstekende fietsers op een plaats waar dit gesignaleerd is door een verkeersbord.",
+   "Overstekend wild.",
+   "Een auto die uit een verboden richting komt."
+  ],
+  "correct": 0,
+  "explanation": "Als een mogelijk gevaar aangekondigd wordt door een gevaarsbord, dan staat die waarschuwing 150 meter voor de gevaarlijke plaats."
+ },
+ {
+  "id": 4,
+  "question": "Bij welk toerental schakel je met een benzinewagen best naar een hogere versnelling?",
+  "options": [
+   "Tussen 2000 - 2500 toeren per minuut.",
+   "Tussen 3000 - 3500 toeren per minuut.",
+   "Meer dan 4000 toeren per minuut."
+  ],
+  "correct": 0,
+  "explanation": "Met een benzinemotor schakel je best naar een hogere versnelling tussen 2000 en 2500 toeren per minuut. Bij een dieselwagen kan dit al bij 1800 toeren per minuut."
+ },
+ {
+  "id": 5,
+  "question": "Wie is een weggebruiker?",
+  "options": [
+   "Een weggebruiker is elke persoon die van de openbare weg gebruik maakt als voetganger of als bestuurder.",
+   "Alleen een voetganger is een weggebruiker.",
+   "Een weggebruiker is alleen de persoon die een voertuig bestuurt."
+  ],
+  "correct": 0,
+  "explanation": "Een weggebruiker is elke persoon die gebruik maakt van de openbare weg als voetganger of als bestuurder."
+ },
+ {
+  "id": 6,
+  "question": "Mag je hier parkeren?",
+  "options": [
+   "Neen.",
+   "Ja."
+  ],
+  "correct": 1,
+  "explanation": "Dit is geen autosnelweg of autoweg want er is een fietspad. De strook naast de denkbeeldige rand van de rijbaan is een parkeerstrook."
+ },
+ {
+  "id": 7,
+  "question": "Welke rijstrook mag je gebruiken om richting Brussel te rijden?",
+  "options": [
+   "Eén van de twee links gelegen rijstroken.",
+   "Enkel de rijstrook waarin ik nu rijd.",
+   "Gelijk welke rijstrook."
+  ],
+  "correct": 0,
+  "explanation": "Bij deze voorsorteringsborden mag je de rijstrook kiezen die het best bij je bestemming past. Je bent niet verplicht om rechts te houden."
+ },
+ {
+  "id": 8,
+  "question": "Mag je deze fietser hier inhalen?",
+  "options": [
+   "Ja.",
+   "Neen."
+  ],
+  "correct": 1,
+  "explanation": "Je zit in een fietszone, daar mag je met een motorvoertuig geen fietsers inhalen. Bovendien mag je er niet sneller dan 30 km per uur."
+ },
+ {
+  "id": 9,
+  "question": "Mag je rechts in deze strook parkeren?",
+  "options": [
+   "Ja.",
+   "Neen.",
+   "Ja, maar enkel in de bebouwde kom."
+  ],
+  "correct": 0,
+  "explanation": "De dikke streep is de denkbeeldige rand van de rijbaan. De ruimte daarnaast is een parkeerstrook."
+ },
+ {
+  "id": 10,
+  "question": "Je wil rechtdoor rijden aan dit kruispunt. Wat doe je?",
+  "options": [
+   "Ik moet stoppen aan de stopstreep.",
+   "Ik mag gewoon rechtdoor rijden zonder te stoppen.",
+   "Ik moet eerst even stoppen aan de stopstreep, daarna mag ik doorrijden."
+  ],
+  "correct": 1,
+  "explanation": "Werkende lichten gaan voor op de borden betreffende de voorrang."
+ },
+ {
+  "id": 11,
+  "question": "Wielerwedstrijd. Wat mag een signaalgever doen?",
+  "options": [
+   "Als hij gebruik maakt van het verkeersbord C3 mag de signaalgever het verkeer regelen en bevelen geven.",
+   "Hij mag het verkeer stilleggen of aanwijzingen geven die de weggebruikers moeten opvolgen.",
+   "Hij mag bevelen geven en het verkeer regelen zoals een bevoegde persoon."
+  ],
+  "correct": 1,
+  "explanation": "Een signaalgever is geen bevoegde persoon, maar hij mag met een C3-bord wel aanwijzingen geven en het verkeer stilleggen."
+ },
+ {
+  "id": 12,
+  "question": "Wat betekent deze combinatie van verkeersborden?",
+  "options": [
+   "Dit is een verplichte fietsroute.",
+   "Dit is een openbare weg met eenrichtingsverkeer, uitgezonderd voor fietsers, bestuurders van bromfietsen en speedpedelecs.",
+   "Dit is een verplichting om rechtdoor te rijden uitgezonderd voor fietsers en bromfietsen klasse A."
+  ],
+  "correct": 1,
+  "explanation": "Het blauwe verkeersbord F19 (eenrichtingsverkeer) wordt aangevuld met een onderbord M5 als fietsers en bromfietsers wel in twee richtingen mogen rijden."
+ },
+ {
+  "id": 13,
+  "question": "Wanneer mag je hier niet verder rijden?",
+  "options": [
+   "Als mijn voertuig langer is dan 2,40 meter.",
+   "Als mijn voertuig hoger is dan 2,40 meter.",
+   "Als mijn voertuig breder is dan 2,40 meter."
+  ],
+  "correct": 2,
+  "explanation": "De maximumbreedte is 2,40 m, de maximumhoogte is 3,50 m."
+ },
+ {
+  "id": 14,
+  "question": "Wat betekent dit verkeersbord?",
+  "options": [
+   "Verboden toegang voor voertuigen breder dan 2,5 meter.",
+   "Alleen toegelaten voor voertuigen die meer dan 2,5 meter breed zijn.",
+   "Verboden toegang voor voertuigen die lading inbegrepen meer dan 2,5 meter breed zijn."
+  ],
+  "correct": 2,
+  "explanation": "Het bord (C27) duidt verboden toegang aan voor voertuigen breder dan de opgegeven breedte, lading inbegrepen."
+ },
+ {
+  "id": 15,
+  "question": "Wat betekent het bovenste verkeersbord?",
+  "options": [
+   "Opgepast, een verhoogde inrichting.",
+   "Opgepast, een overdwarse uitholling (of ezelsrug).",
+   "Opgepast, werken."
+  ],
+  "correct": 1,
+  "explanation": "Dit bord waarschuwt voor een overdwarse uithollingen op 150 meter over een afstand van 830m."
+ },
+ {
+  "id": 16,
+  "question": "Je wil naar links op dit kruispunt, de andere bestuurder wil ook links afslaan. Wie mag eerst?",
+  "options": [
+   "Ik heb voorrang.",
+   "De andere bestuurder heeft voorrang want hij komt van rechts.",
+   "De andere bestuurder heeft voorrang."
+  ],
+  "correct": 2,
+  "explanation": "Je moet voorrang verlenen aan de andere bestuurder vanwege de omgekeerde driehoek."
+ },
+ {
+  "id": 17,
+  "question": "Je volgt de rotonde. Heb je voorrang op de bestuurder die de rotonde oprijdt?",
+  "options": [
+   "Neen.",
+   "Ja."
+  ],
+  "correct": 1,
+  "explanation": "De bestuurder die de rotonde oprijdt, moet voorrang verlenen aan de bestuurders die zich op de rotonde bevinden."
+ },
+ {
+  "id": 18,
+  "question": "Je wil aan het kruispunt links afslaan. Wie moet je voorlaten?",
+  "options": [
+   "Ik moet enkel de tegenligger voorlaten.",
+   "Ik moet de bestuurder van rechts en de tegenligger voorlaten."
+  ],
+  "correct": 0,
+  "explanation": "Bij het links afslaan moet je de tegenligger voorlaten. Het verkeersbord geeft me voorrang op het kruispunt."
+ },
+ {
+  "id": 19,
+  "question": "Wie heeft voorrang?",
+  "options": [
+   "Ik heb voorrang op de fietser.",
+   "De fietser met de fiets aan de hand heeft voorrang.",
+   "De fietser heeft voorrang als hij het fietspad gebruikt."
+  ],
+  "correct": 1,
+  "explanation": "De fietser met de fiets aan de hand wordt beschouwd als een voetganger en heeft voorrang aan de oversteekplaats."
+ },
+ {
+  "id": 20,
+  "question": "Je wil de rotonde oprijden. Wie heeft voorrang?",
+  "options": [
+   "Het witte voertuig heeft voorrang.",
+   "Het witte voertuig heeft voorrang als hij zijn linker richtingaanwijzer gebruikt.",
+   "Ik heb voorrang op het witte voertuig."
+  ],
+  "correct": 0,
+  "explanation": "De bestuurder die de rotonde oprijdt, heeft een omgekeerde driehoek (B1) en moet voorrang verlenen."
+ },
+ {
+  "id": 21,
+  "question": "Je wil rechtsaf op dit kruispunt. De grijze wagen gaat rechtdoor. Wie heeft voorrang?",
+  "options": [
+   "De grijze wagen heeft voorrang.",
+   "Ik heb voorrang op de grijze wagen."
+  ],
+  "correct": 1,
+  "explanation": "Je volgt het tracé van de voorrangsweg."
+ },
+ {
+  "id": 22,
+  "question": "Wat betekent het onderbord bij het stopbord?",
+  "options": [
+   "Enkel de fietsers en bromfietsers die links of rechts willen afslaan moeten stoppen.",
+   "Let op, fietsers en bromfietsers rijden in twee richtingen op het fietspad."
+  ],
+  "correct": 1,
+  "explanation": "Fietsers en bromfietsers gebruiken het fietspad in de twee richtingen."
+ },
+ {
+  "id": 23,
+  "question": "Je rijdt buiten de bebouwde kom. Wat is in Vlaanderen de maximum toegelaten snelheid voorbij dit bord?",
+  "options": [
+   "90 km per uur.",
+   "70 km per uur.",
+   "50 km per uur."
+  ],
+  "correct": 1,
+  "explanation": "In Vlaanderen is op dit type weg de snelheid beperkt tot 70 km per uur."
+ },
+ {
+  "id": 24,
+  "question": "Je voelt dat je auto geen grip meer heeft. Wat doe je?",
+  "options": [
+   "Ik los het gaspedaal en ontkoppel onmiddellijk daarna.",
+   "Ik schakel naar een lagere versnelling.",
+   "Ik rem onmiddellijk af."
+  ],
+  "correct": 0,
+  "explanation": "Je laat best eerst je gaspedaal los en ontkoppelt onmiddellijk daarna. Als je zou remmen, gaat de auto nog harder schuiven."
+ },
+ {
+  "id": 25,
+  "question": "Je nadert een gespan. Je merkt dat één van de dieren angstig wordt. Wat doe je?",
+  "options": [
+   "Ik vertraag en rij voorzichtig verder.",
+   "Ik vertraag en stop.",
+   "Ik vertraag en claxonneer."
+  ],
+  "correct": 1,
+  "explanation": "Als rij-, trek-, lastdieren of vee tekenen van angst vertonen als je hen nadert, moet je vertragen en stoppen."
+ },
+ {
+  "id": 26,
+  "question": "Je rijdt hier buiten de bebouwde kom in Wallonië. Wat is de maximum toegelaten snelheid?",
+  "options": [
+   "50 km per uur.",
+   "90 km per uur.",
+   "70 km per uur."
+  ],
+  "correct": 1,
+  "explanation": "Op dit type weg mag je in Wallonië 90 km per uur rijden."
+ },
+ {
+  "id": 27,
+  "question": "De combinatie van deze twee borden betekent dat mijn snelheid beperkt is tot 90 km per uur.",
+  "options": [
+   "Enkel op de rechtse rijstrook van de autosnelweg.",
+   "Enkel op de uitrit van deze autosnelweg."
+  ],
+  "correct": 1,
+  "explanation": "Het onderbord zegt dat de snelheidsbeperking enkel betrekking heeft op de uitrit rechts van de rijbaan die in rijstroken is verdeeld."
+ },
+ {
+  "id": 28,
+  "question": "Je maakt met enkele vrienden een uitstap en jullie rijden samen met meerdere voertuigen. Welke afstand moeten jullie onderling bewaren buiten de bebouwde kom?",
+  "options": [
+   "Minstens 50 meter.",
+   "Minstens 100 meter.",
+   "Minstens 30 meter."
+  ],
+  "correct": 0,
+  "explanation": "Buiten de bebouwde kom moeten bestuurders die in konvooi rijden onderling een afstand laten van ten minste 50 meter."
+ },
+ {
+  "id": 29,
+  "question": "Wat moet je doen als je zelf ingehaald wordt?",
+  "options": [
+   "Ik moet zo ver mogelijk naar rechts uitwijken en vertragen.",
+   "Ik moet zo ver mogelijk naar rechts uitwijken zonder mijn snelheid op te drijven.",
+   "Ik moet op de gelijkgrondse berm gaan rijden."
+  ],
+  "correct": 1,
+  "explanation": "Als je ingehaald wordt, moet je zoveel mogelijk naar rechts uitwijken zonder je snelheid op te drijven."
+ },
+ {
+  "id": 30,
+  "question": "Bebouwde kom. Hoe mag ik de fietser inhalen?",
+  "options": [
+   "Ik moet de fietser links inhalen en 1m afstand houden.",
+   "Ik mag de fietser rechts inhalen en 1 m afstand laten.",
+   "Ik mag de fietser niet inhalen."
+  ],
+  "correct": 1,
+  "explanation": "Inhalen mag langs rechts gebeuren als de fietser links afslaat. In de bebouwde kom moet je een zijdelingse afstand houden van ten minste 1 meter.",
+  "severe": true
+ },
+ {
+  "id": 31,
+  "question": "Je wil hier rechts afslaan.",
+  "options": [
+   "Ik moet alleen voorrang verlenen aan de voetgangers die zich op een oversteekplaats bevinden, want als er geen oversteekplaats is, heb ik zelf voorrang.",
+   "Ik moet voorrang geven aan de voetgangers die begonnen zijn met het oversteken van de dwarsrijbaan, ongeacht of er een oversteekplaats is of niet."
+  ],
+  "correct": 1,
+  "explanation": "Als je van richting verandert, moet je altijd voorrang verlenen aan de voetgangers die de rijbaan oversteken die je gaat oprijden, ongeacht of er een oversteekplaats is of niet.",
+  "severe": true
+ },
+ {
+  "id": 32,
+  "question": "Dit is een weg met twee rijstroken in iedere rijrichting. Mag je de auto's voor jou in één keer inhalen?",
+  "options": [
+   "Neen.",
+   "Ja."
+  ],
+  "correct": 1,
+  "explanation": "Deze openbare weg heeft 2 rijbanen. Jij rijdt hier dus op een rijbaan met éénrichtingsverkeer en 2 rijstroken. Hier ben je niet verplicht om na het inhalen telkens opnieuw rechts in te voegen als je onmiddellijk opnieuw wilt inhalen."
+ },
+ {
+  "id": 33,
+  "question": "Mag je aan het eerstvolgende kruispunt rechts afslaan?",
+  "options": [
+   "Ja, het verbod geldt enkel voor fietsers en speed pedelecs.",
+   "Neen."
+  ],
+  "correct": 1,
+  "explanation": "Het verbod geldt NIET voor fietsers en speed pedelecs, wel voor autobestuurders."
+ },
+ {
+  "id": 34,
+  "question": "De rechtse auto wil wegrijden uit zijn parkeerplaats en geeft dit aan met zijn richtingaanwijzer. Moet je hem voorrang verlenen?",
+  "options": [
+   "Ja.",
+   "Neen."
+  ],
+  "correct": 1,
+  "explanation": "Het verlaten van een parkeerplaats is een manoeuvre. De bestuurder moet voorrang verlenen aan alle andere weggebruikers."
+ },
+ {
+  "id": 35,
+  "question": "Wat is juist?",
+  "options": [
+   "Onder een brug mag je niet parkeren.",
+   "Onder een brug mag je op de rijbaan niet parkeren.",
+   "Onder een brug moet je rechts blijven rijden behalve bij druk verkeer."
+  ],
+  "correct": 1,
+  "explanation": "Onder een brug mag je niet op de rijbaan parkeren. Je mag er wel parkeren op een berm of op een parkeerstrook."
+ },
+ {
+  "id": 36,
+  "question": "Wat mag niet op dit verdrijvingsvlak?",
+  "options": [
+   "Stilstaan, parkeren en rijden.",
+   "Parkeren, je mag er wel op stilstaan.",
+   "Stilstaan en parkeren."
+  ],
+  "correct": 0,
+  "explanation": "Op een verdrijvingsvlak mag je niet parkeren of stilstaan. Je mag er ook niet op rijden."
+ },
+ {
+  "id": 37,
+  "question": "Waar mag je, voorbij de oversteekplaats, je voertuig achterlaten op deze openbare weg?",
+  "options": [
+   "Ik mag enkel links parkeren of stilstaan.",
+   "Ik moet steeds langs de linkerkant parkeren.",
+   "Ik mag rechts en links enkel stilstaan, niet parkeren."
+  ],
+  "correct": 0,
+  "explanation": "In een eenrichtingsstraat is het parkeren en stilstaan rechts of links op de rijbaan toegelaten. Rechts parkeren is hier echter verboden door het tweede bord."
+ },
+ {
+  "id": 38,
+  "question": "Wat is juist?",
+  "options": [
+   "Ik mag niet stilstaan of parkeren op minder dan 5 meter voor de oversteekplaats.",
+   "Ik mag niet stilstaan of parkeren op minder dan 3 meter voor de oversteekplaats.",
+   "Ik mag stilstaan, maar niet parkeren op minder dan 5 meter voor de oversteekplaats."
+  ],
+  "correct": 0,
+  "explanation": "Je mag op de rijbaan niet stilstaan of parkeren op minder dan 5 meter voor een oversteekplaats."
+ },
+ {
+  "id": 39,
+  "question": "Aan deze bushalte ...",
+  "options": [
+   "mag je niet parkeren op minder dan 15 meter voor en achter het bord, behalve wanneer het bord ten minste twee meter hoog hangt en mijn voertuig niet hoger is dan 1,65 meter.",
+   "mag ik niet parkeren op minder dan 20 meter voor en achter het bord.",
+   "mag ik niet parkeren op minder dan 15 meter voor en achter het bord."
+  ],
+  "correct": 2,
+  "explanation": "Je mag niet parkeren op minder dan 15 meter voor en achter een bord dat een autobus-, trolleybus- of tramhalte aangeeft."
+ },
+ {
+  "id": 40,
+  "question": "Mag je hier parkeren?",
+  "options": [
+   "Ja, ik mag er parkeren als er geen persoon met een handicap in de buurt is.",
+   "Neen, ik mag er enkel stilstaan.",
+   "Ja, je mag er parkeren na 19 uur."
+  ],
+  "correct": 1,
+  "explanation": "Deze parkeerplaats is voorbehouden voor voertuigen gebruikt door personen met een handicap (als bestuurder of passagier). Je mag er wel stilstaan om bijvoorbeeld iemand te laten uitstappen."
+ },
+ {
+  "id": 41,
+  "question": "Je hebt je auto geparkeerd. Wanneer moet je standlichten en rode achterlichten gebruiken?",
+  "options": [
+   "Tussen het vallen van de avond en het aanbreken van de dag.",
+   "Tussen het vallen van de avond en het aanbreken van de dag, tenzij er openbare verlichting is en je voertuig te zien is vanop ongeveer 100 meter.",
+   "Tussen het vallen van de avond en het aanbreken van de dag, als het voertuig opgesteld staat buiten de bebouwde kom."
+  ],
+  "correct": 1,
+  "explanation": "Je moet de aanwezigheid van je voertuig op de openbare weg bekend maken met de standlichten en rode achterlichten, \"tussen het vallen van de avond en het aanbreken van de dag\" en \"op alle momenten wanneer het niet mogelijk is om duidelijk te zien op 200m\". Dat is niet verplicht wanneer de openbare verlichting het mogelijk maakt om het voertuig duidelijk te zien vanop 100 meter."
+ },
+ {
+  "id": 42,
+  "question": "Kan aan een begeleider van een leerling-bestuurder die met een voorlopig rijbewijs rijdt een ademtest worden opgelegd?",
+  "options": [
+   "Neen.",
+   "Ja.",
+   "Ja, indien het voertuig bij een ongeval betrokken is."
+  ],
+  "correct": 1,
+  "explanation": "Een ademtest kan opgelegd worden aan ieder die op een openbare plaats een voertuig of rijdier bestuurt of een bestuurder begeleidt met het oog op de scholing."
+ },
+ {
+  "id": 43,
+  "question": "De bestuurder van dit schoolvoertuig heeft de 4 richtingaanwijzers aangezet. Wat betekent dat?",
+  "options": [
+   "Dit geeft aan dat kinderen gaan in- of uitstappen.",
+   "Dit geeft aan dat het voertuig op een niet reglementaire plaats staat.",
+   "Dit geeft aan dat het voertuig pech heeft."
+  ],
+  "correct": 0,
+  "explanation": "Het gebruik van de vier richtingaanwijzers geeft aan dat kinderen gaan in- of uitstappen, je moet dubbel voorzichtig zijn en indien nodig stoppen."
+ },
+ {
+  "id": 44,
+  "question": "Wanneer zet je een gevarendriehoek?",
+  "options": [
+   "Als een lading op de openbare weg is gevallen.",
+   "Als een lading geheel of gedeeltelijk op de openbare weg is gevallen en niet onmiddellijk opgeruimd kan worden."
+  ],
+  "correct": 1,
+  "explanation": "Als je lading geheel of gedeeltelijk op de openbare weg is gevallen en niet onmiddellijk opgeruimd kan worden, moet de hindernis gesignaleerd worden met een gevarendriehoek."
+ },
+ {
+  "id": 45,
+  "question": "Moet je bij een verkeersongeval met gekwetsten je voertuig verplaatsen?",
+  "options": [
+   "Ik mag de voertuigen niet verplaatsen.",
+   "Ik mag dit doen, maar het moet niet.",
+   "Ik moet de voertuigen verplaatsen."
+  ],
+  "correct": 1,
+  "explanation": "Bij een ongeval met een lichamelijk letsel moet je het voertuig niet verplaatsen."
+ },
+ {
+  "id": 46,
+  "question": "Bij welk toerental schakel je met een dieselmotor het best naar een hogere versnelling?",
+  "options": [
+   "Bij 3.000 toeren per minuut.",
+   "Bij 2.000 toeren per minuut.",
+   "Bij 1.500 toeren per minuut."
+  ],
+  "correct": 1,
+  "explanation": "Bij een te hoog toerental heb je een onnodig hoog brandstofverbruik."
+ },
+ {
+  "id": 47,
+  "question": "Wat betekent het gele symbool op de zwarte dop?",
+  "options": [
+   "Motorolie.",
+   "Remvloeistof.",
+   "Ruitensproeiervloeistof."
+  ],
+  "correct": 0,
+  "explanation": "Het gele symbool op de zwarte dop duidt aan dat je daar je motorolie kan bijvullen."
+ },
+ {
+  "id": 48,
+  "question": "Moet een bestuurder van een voertuig steeds in het bezit zijn van het inschrijvingsbewijs voor dat voertuig?",
+  "options": [
+   "Ja, maar ook een fotokopie volstaat.",
+   "Ja, en dat moet het originele document zijn.",
+   "Neen, het volstaat dat het voertuig ingeschreven is."
+  ],
+  "correct": 1,
+  "explanation": "De bestuurder moet bij een controle steeds het originele inschrijvingsbewijs van het voertuig kunnen voorleggen."
+ },
+ {
+  "id": 49,
+  "question": "Welke type van overtreding bega je als je al rijdend je GSM gebruikt zonder houder?",
+  "options": [
+   "Een overtreding van de derde graad.",
+   "Een overtreding van de eerste graad.",
+   "Een overtreding van de tweede graad."
+  ],
+  "correct": 0,
+  "explanation": "Overtredingen die de veiligheid van personen rechtstreeks in gevaar brengen zijn overtredingen van de derde graad."
+ },
+ {
+  "id": 50,
+  "question": "Op deze plaats rij je 83 km/u.",
+  "options": [
+   "Ik krijg een boete van 53 euro.",
+   "Ik zal voor de politierechtbank moeten komen."
+  ],
+  "correct": 1,
+  "explanation": "Bij een snelheidsovertreding van meer dan 30 km/u in de bebouwde kom, moet je altijd naar de politierechtbank en riskeer je een boete tot €4000 en een verval van het recht tot sturen tot 5 jaar.",
+  "severe": true
+ }
+]

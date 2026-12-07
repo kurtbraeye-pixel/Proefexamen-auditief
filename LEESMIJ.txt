@@ -1,0 +1,7 @@
+Oefenquiz rijbewijs B met voorlezen (Piper, Vlaamse stem "nathalie")
+
+Gebruik: pak de map uit en open index.html in Chrome, Edge of Firefox.
+Geen internet nodig. Alle bestanden moeten in dezelfde map blijven.
+
+Vragen toevoegen: vul quiz.json aan, zet de foto als img/q21.jpg enz.,
+en draai: python3 build.py  (nodig: pip install piper-tts, ffmpeg, stem in voices/)

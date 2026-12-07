@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenquiz rijbewijs B – met voorlezen</title>
+<style>
+  :root { --ink:#0b2545; --muted:#5b6b80; --line:#d7dde5; --ok:#5cb82e; --okbg:#f4fbef; --bad:#d62828; --badbg:#fdf0f0; --sel:#1f6feb; --selbg:#eef4ff; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:#f6f8fb; font-size:20px; line-height:1.45; }
+  header { background:#fff; border-bottom:1px solid var(--line); padding:12px 24px; display:flex; align-items:center; gap:16px; flex-wrap:wrap; }
+  header h1 { font-size:20px; margin:0; flex:1; }
+  .ctrl { display:flex; gap:8px; align-items:center; font-size:16px; }
+  .ctrl select { font-size:16px; padding:4px 8px; }
+  main { max-width:1200px; margin:24px auto; padding:0 24px; }
+  .card { background:#fff; border-radius:12px; padding:28px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:32px; align-items:start; }
+  @media (max-width:900px) { .grid { grid-template-columns:1fr; } }
+  .grid img { width:100%; border-radius:8px; display:block; }
+  .count { font-size:15px; color:var(--muted); letter-spacing:.05em; text-transform:uppercase; }
+  .progress { height:8px; background:var(--line); border-radius:4px; margin:6px 0 16px; overflow:hidden; }
+  .progress div { height:100%; background:var(--sel); transition:width .3s; }
+  h2 { font-size:26px; margin:0 0 20px; display:flex; gap:12px; align-items:flex-start; }
+  .speak { flex:none; width:48px; height:48px; border-radius:50%; border:2px solid var(--line); background:#fff; cursor:pointer; font-size:22px; display:inline-flex; align-items:center; justify-content:center; }
+  .speak:hover, .speak:focus-visible { border-color:var(--sel); }
+  .speak.playing { background:var(--selbg); border-color:var(--sel); animation:pulse 1s infinite; }
+  @keyframes pulse { 50% { transform:scale(1.08); } }
+  .opt { display:flex; align-items:center; gap:14px; border:2px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:14px; background:#fff; cursor:pointer; width:100%; text-align:left; font:inherit; color:inherit; }
+  .opt:hover:not(:disabled) { border-color:#9fb3c8; }
+  .opt .letter { flex:none; width:40px; height:40px; border-radius:50%; background:#e9eef4; font-weight:700; display:flex; align-items:center; justify-content:center; }
+  .opt .txt { flex:1; }
+  .opt.selected { border-color:var(--sel); background:var(--selbg); }
+  .opt.selected .letter { background:var(--sel); color:#fff; }
+  .opt.correct { border-color:var(--ok); background:var(--okbg); }
+  .opt.correct .letter { background:var(--ok); color:#fff; }
+  .opt.wrong { border-color:var(--bad); background:var(--badbg); }
+  .opt.wrong .letter { background:var(--bad); color:#fff; }
+  .opt:disabled { cursor:default; }
+  .opt.playing { box-shadow:0 0 0 4px rgba(31,111,235,.25); }
+  .feedback { margin-top:8px; padding:16px 18px; border-radius:8px; }
+  .feedback.ok { background:var(--okbg); border-left:6px solid var(--ok); }
+  .feedback.bad { background:var(--badbg); border-left:6px solid var(--bad); }
+  .feedback h3 { margin:0 0 6px; font-size:22px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .actions { display:flex; gap:14px; justify-content:center; margin-top:28px; flex-wrap:wrap; }
+  .btn { font:inherit; font-weight:700; padding:14px 28px; border-radius:8px; border:2px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
+  .btn.secondary { background:#fff; color:var(--ink); }
+  .btn:disabled { opacity:.35; cursor:default; }
+  .center { text-align:center; }
+  .big { font-size:56px; font-weight:800; margin:8px 0; }
+  .review { text-align:left; margin-top:24px; }
+  .review li { margin-bottom:10px; }
+  kbd { background:#eef1f5; border:1px solid var(--line); border-radius:4px; padding:0 6px; font-size:15px; }
+  .hint { color:var(--muted); font-size:15px; margin-top:16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Oefenquiz rijbewijs B</h1>
+  <label class="ctrl">Voorleessnelheid
+    <select id="rate">
+      <option value="0.8">Traag</option>
+      <option value="0.9">Iets trager</option>
+      <option value="1" selected>Normaal</option>
+      <option value="1.15">Sneller</option>
+    </select>
+  </label>
+  <label class="ctrl"><input type="checkbox" id="auto" checked> Automatisch voorlezen</label>
+  <button class="btn secondary" id="stopBtn" style="padding:6px 14px;font-size:16px">⏹ Stop</button>
+</header>
+<main id="app"></main>
+
+<script src="quiz-data.js"></script>
+<script>
+const Q = window.QUIZ.questions, C = window.QUIZ.clips, L = "ABCDEF";
+const app = document.getElementById("app");
+const rateSel = document.getElementById("rate"), autoChk = document.getElementById("auto");
+let idx = 0, answers = [], selected = null, checked = false;
+
+/* ---------- audio: een wachtrij van clips ---------- */
+const player = new Audio();
+let queue = [], playToken = 0;
+function stop() { playToken++; queue = []; player.pause(); markPlaying(null); }
+function play(items) {            // items: [{src, el}]
+  stop(); queue = items.slice(); const token = playToken; next(token);
+}
+function next(token) {
+  if (token !== playToken) return;
+  const it = queue.shift();
+  if (!it) { markPlaying(null); return; }
+  markPlaying(it.el);
+  player.src = it.src; player.playbackRate = parseFloat(rateSel.value);
+  player.onended = () => setTimeout(() => next(token), 250);
+  player.onerror = () => next(token);
+  player.play().catch(() => markPlaying(null));
+}
+function markPlaying(el) {
+  document.querySelectorAll(".playing").forEach(e => e.classList.remove("playing"));
+  if (el) el.classList.add("playing");
+}
+document.getElementById("stopBtn").onclick = stop;
+rateSel.onchange = () => player.playbackRate = parseFloat(rateSel.value);
+
+/* ---------- schermen ---------- */
+function startScreen() {
+  app.innerHTML = `
+    <div class="card center">
+      <h2 style="justify-content:center">Oefenquiz met voorlezen</h2>
+      <p>${Q.length} vragen. Elke vraag en elk antwoord wordt voorgelezen.<br>
+      Klik op een antwoord en daarna op <b>Bevestig</b>.<br>
+      Klik op 🔊 om iets opnieuw te horen.</p>
+      <p class="hint">Toetsen: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> kiezen · <kbd>Enter</kbd> bevestigen / volgende · <kbd>R</kbd> opnieuw voorlezen · <kbd>Esc</kbd> stop</p>
+      <div class="actions"><button class="btn" id="go">▶ Start de quiz</button></div>
+    </div>`;
+  document.getElementById("go").onclick = () => { idx = 0; answers = []; showQuestion(); };
+}
+
+function showQuestion() {
+  const q = Q[idx]; selected = null; checked = false;
+  app.innerHTML = `
+    <div class="card"><div class="grid">
+      <img src="${q.img}" alt="Foto bij vraag ${q.id}">
+      <div>
+        <div class="count">Vraag ${idx + 1} / ${Q.length}</div>
+        <div class="progress"><div style="width:${idx / Q.length * 100}%"></div></div>
+        <h2><button class="speak" id="sq" title="Lees de vraag voor" aria-label="Lees de vraag voor">🔊</button><span>${q.question}</span></h2>
+        <div id="opts">${q.options.map((o, i) => `
+          <div style="display:flex;gap:10px;align-items:center">
+            <button class="opt" data-i="${i}"><span class="letter">${L[i]}</span><span class="txt">${o}</span></button>
+            <button class="speak" data-s="${i}" title="Lees antwoord ${L[i]} voor" aria-label="Lees antwoord ${L[i]} voor" style="margin-bottom:14px">🔊</button>
+          </div>`).join("")}
+        </div>
+        <div id="fb"></div>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn secondary" id="replay">🔊 Alles opnieuw voorlezen</button>
+      <button class="btn" id="main" disabled>Bevestig</button>
+    </div></div>`;
+  const optEls = [...app.querySelectorAll(".opt")];
+  optEls.forEach(b => b.onclick = () => choose(+b.dataset.i));
+  app.querySelectorAll("[data-s]").forEach(b => b.onclick = () =>
+    play([{ src: q.audio.options[+b.dataset.s], el: optEls[+b.dataset.s] }]));
+  document.getElementById("sq").onclick = e => play([{ src: q.audio.question, el: e.currentTarget }]);
+  document.getElementById("replay").onclick = readAll;
+  document.getElementById("main").onclick = mainAction;
+  if (autoChk.checked) readAll(); else stop();
+}
+
+function readAll() {
+  const q = Q[idx], optEls = [...app.querySelectorAll(".opt")];
+  if (checked) return readFeedback();
+  play([{ src: q.audio.number }, { src: q.audio.question, el: document.getElementById("sq") },
+        ...q.audio.options.map((s, i) => ({ src: s, el: optEls[i] })), { src: C.choose }]);
+}
+
+function choose(i) {
+  if (checked) return;
+  selected = i;
+  app.querySelectorAll(".opt").forEach((b, j) => b.classList.toggle("selected", j === i));
+  document.getElementById("main").disabled = false;
+  stop();
+}
+
+function mainAction() {
+  if (!checked) { if (selected !== null) check(); }
+  else if (idx < Q.length - 1) { idx++; showQuestion(); }
+  else endScreen();
+}
+
+function check() {
+  const q = Q[idx]; checked = true;
+  const ok = selected === q.correct;
+  answers[idx] = selected;
+  app.querySelectorAll(".opt").forEach((b, j) => {
+    b.disabled = true; b.classList.remove("selected");
+    if (j === q.correct) b.classList.add("correct");
+    else if (j === selected) b.classList.add("wrong");
+  });
+  document.getElementById("fb").innerHTML = `
+    <div class="feedback ${ok ? "ok" : "bad"}">
+      <h3>${ok ? "✔ Juist!" : "✘ Niet juist"} <button class="speak" id="sfb" aria-label="Lees de uitleg voor">🔊</button></h3>
+      ${ok ? "" : `<p style="margin:0 0 8px">Het juiste antwoord is <b>${L[q.correct]}</b>.</p>`}
+      <b>Uitleg</b>${q.severe ? ' <b style="color:var(--bad)">– zware overtreding</b>' : ""}<br>${q.explanation}
+    </div>`;
+  document.getElementById("sfb").onclick = readFeedback;
+  const m = document.getElementById("main");
+  m.textContent = idx < Q.length - 1 ? "Volgende vraag →" : "Bekijk je resultaat";
+  m.focus();
+  readFeedback();
+}
+
+function readFeedback() {
+  const q = Q[idx], ok = answers[idx] === q.correct, optEls = [...app.querySelectorAll(".opt")];
+  const fb = document.getElementById("sfb");
+  play(ok ? [{ src: C.right, el: fb }, { src: q.audio.explanation, el: fb }]
+          : [{ src: C.wrong, el: fb }, { src: q.audio.options[q.correct], el: optEls[q.correct] },
+             { src: q.audio.explanation, el: fb }]);
+}
+
+function endScreen() {
+  const score = Q.filter((q, i) => answers[i] === q.correct).length;
+  const wrong = Q.map((q, i) => ({ q, i })).filter(x => answers[x.i] !== x.q.correct);
+  app.innerHTML = `
+    <div class="card center">
+      <h2 style="justify-content:center">Einde van de quiz</h2>
+      <div class="big">${score} / ${Q.length}</div>
+      ${wrong.length ? `<div class="review"><b>Deze vragen had je fout:</b><ol>${wrong.map(x =>
+        `<li><a href="#" data-q="${x.i}">Vraag ${x.i + 1}</a>: ${x.q.question}<br>
+         <span style="color:var(--ok)">Juist: ${L[x.q.correct]}. ${x.q.options[x.q.correct]}</span></li>`).join("")}</ol></div>`
+        : "<p>Alles juist. Proficiat!</p>"}
+      <div class="actions"><button class="btn" id="again">↻ Opnieuw beginnen</button></div>
+    </div>`;
+  document.getElementById("again").onclick = () => { idx = 0; answers = []; showQuestion(); };
+  app.querySelectorAll("[data-q]").forEach(a => a.onclick = e => {
+    e.preventDefault(); idx = +a.dataset.q; showQuestion();
+  });
+  play([{ src: C.end }, { src: C.score[score] }]);
+}
+
+/* ---------- toetsenbord ---------- */
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  const k = e.key.toUpperCase();
+  if (k === "ESCAPE") return stop();
+  if (!document.getElementById("main")) return;
+  const n = L.indexOf(k);
+  if (n >= 0 && n < Q[idx].options.length) choose(n);
+  else if (k >= "1" && k <= "6" && +k <= Q[idx].options.length) choose(+k - 1);
+  else if (k === "R") readAll();
+  else if (k === "ENTER" && e.target.id !== "main") { e.preventDefault(); mainAction(); }
+});
+
+startScreen();
+</script>
+</body>
+</html>
