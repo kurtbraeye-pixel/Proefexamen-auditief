@@ -1128,9 +1128,11 @@ window.QUIZ = {
  "clips": {
   "intro": "audio/263e7ad38b39.mp3",
   "choose": "audio/7ba84853d6be.mp3",
-  "right": "audio/2d77a863b4d6.mp3",
-  "wrong": "audio/6c2c3afe6ad8.mp3",
   "end": "audio/3c4abfa77ba0.mp3",
+  "pass": "audio/2786ca3fe1cd.mp3",
+  "fail": "audio/0e6fee983cb0.mp3",
+  "revRight": "audio/49776c1831d6.mp3",
+  "revWrong": "audio/ea1aba572421.mp3",
   "score": {
    "0": "audio/f49c7bb4685d.mp3",
    "1": "audio/3e811779ad7c.mp3",
@@ -1184,5 +1186,6 @@ window.QUIZ = {
    "49": "audio/fbdff0105566.mp3",
    "50": "audio/de203b8ce5ff.mp3"
   }
- }
+ },
+ "pass": 42
 };

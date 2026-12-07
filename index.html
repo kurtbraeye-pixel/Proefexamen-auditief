@@ -49,6 +49,7 @@
   .big { font-size:56px; font-weight:800; margin:8px 0; }
   .review { text-align:left; margin-top:24px; }
   .review li { margin-bottom:10px; }
+  .review a { color:inherit; font-weight:700; }
   kbd { background:#eef1f5; border:1px solid var(--line); border-radius:4px; padding:0 6px; font-size:15px; }
   .hint { color:var(--muted); font-size:15px; margin-top:16px; }
 </style>
@@ -101,27 +102,35 @@ document.getElementById("stopBtn").onclick = stop;
 rateSel.onchange = () => player.playbackRate = parseFloat(rateSel.value);
 
 /* ---------- schermen ---------- */
+const PASS = window.QUIZ.pass;
+let mode = "quiz";   // "quiz": oefenen zonder correctie · "review": nakijken met uitleg
+
 function startScreen() {
   app.innerHTML = `
     <div class="card center">
       <h2 style="justify-content:center">Oefenquiz met voorlezen</h2>
       <p>${Q.length} vragen. Elke vraag en elk antwoord wordt voorgelezen.<br>
-      Klik op een antwoord en daarna op <b>Bevestig</b>.<br>
+      Klik op een antwoord en daarna op <b>Volgende vraag</b>.<br>
       Klik op 🔊 om iets opnieuw te horen.</p>
-      <p class="hint">Toetsen: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> kiezen · <kbd>Enter</kbd> bevestigen / volgende · <kbd>R</kbd> opnieuw voorlezen · <kbd>Esc</kbd> stop</p>
+      <p>Je ziet pas <b>op het einde</b> je score. Je bent geslaagd met <b>${PASS} van de ${Q.length}</b>.<br>
+      Daarna kan je alle vragen nakijken, met de uitleg.</p>
+      <p class="hint">Toetsen: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> kiezen · <kbd>Enter</kbd> volgende · <kbd>R</kbd> opnieuw voorlezen · <kbd>Esc</kbd> stop</p>
       <div class="actions"><button class="btn" id="go">▶ Start de quiz</button></div>
     </div>`;
-  document.getElementById("go").onclick = () => { idx = 0; answers = []; showQuestion(); };
+  document.getElementById("go").onclick = restart;
 }
+function restart() { mode = "quiz"; idx = 0; answers = []; showQuestion(); }
 
 function showQuestion() {
-  const q = Q[idx]; selected = null; checked = false;
+  const q = Q[idx], review = mode === "review";
+  selected = answers[idx] ?? null; checked = review;
+  const last = idx === Q.length - 1;
   app.innerHTML = `
     <div class="card"><div class="grid">
       <img src="${q.img}" alt="Foto bij vraag ${q.id}">
       <div>
-        <div class="count">Vraag ${idx + 1} / ${Q.length}</div>
-        <div class="progress"><div style="width:${idx / Q.length * 100}%"></div></div>
+        <div class="count">${review ? "Nakijken – " : ""}Vraag ${idx + 1} / ${Q.length}</div>
+        <div class="progress"><div style="width:${(review ? idx + 1 : idx) / Q.length * 100}%"></div></div>
         <h2><button class="speak" id="sq" title="Lees de vraag voor" aria-label="Lees de vraag voor">🔊</button><span>${q.question}</span></h2>
         <div id="opts">${q.options.map((o, i) => `
           <div style="display:flex;gap:10px;align-items:center">
@@ -133,8 +142,11 @@ function showQuestion() {
       </div>
     </div>
     <div class="actions">
+      ${idx > 0 ? `<button class="btn secondary" id="prev">← Vorige</button>` : ""}
       <button class="btn secondary" id="replay">🔊 Alles opnieuw voorlezen</button>
-      <button class="btn" id="main" disabled>Bevestig</button>
+      ${review ? `<button class="btn secondary" id="overview">Overzicht</button>` : ""}
+      <button class="btn" id="main" ${selected === null && !review ? "disabled" : ""}>${
+        review ? (last ? "Terug naar overzicht" : "Volgende →") : (last ? "Klaar – bekijk je score" : "Volgende vraag →")}</button>
     </div></div>`;
   const optEls = [...app.querySelectorAll(".opt")];
   optEls.forEach(b => b.onclick = () => choose(+b.dataset.i));
@@ -143,78 +155,87 @@ function showQuestion() {
   document.getElementById("sq").onclick = e => play([{ src: q.audio.question, el: e.currentTarget }]);
   document.getElementById("replay").onclick = readAll;
   document.getElementById("main").onclick = mainAction;
+  if (idx > 0) document.getElementById("prev").onclick = () => { idx--; showQuestion(); };
+  if (review) { document.getElementById("overview").onclick = endScreen; showCorrection(); }
+  else if (selected !== null) optEls[selected].classList.add("selected");
   if (autoChk.checked) readAll(); else stop();
 }
 
 function readAll() {
-  const q = Q[idx], optEls = [...app.querySelectorAll(".opt")];
   if (checked) return readFeedback();
+  const q = Q[idx], optEls = [...app.querySelectorAll(".opt")];
   play([{ src: q.audio.number }, { src: q.audio.question, el: document.getElementById("sq") },
         ...q.audio.options.map((s, i) => ({ src: s, el: optEls[i] })), { src: C.choose }]);
 }
 
 function choose(i) {
   if (checked) return;
-  selected = i;
+  selected = i; answers[idx] = i;
   app.querySelectorAll(".opt").forEach((b, j) => b.classList.toggle("selected", j === i));
   document.getElementById("main").disabled = false;
   stop();
 }
 
 function mainAction() {
-  if (!checked) { if (selected !== null) check(); }
-  else if (idx < Q.length - 1) { idx++; showQuestion(); }
+  if (mode === "quiz" && selected === null) return;
+  if (idx < Q.length - 1) { idx++; showQuestion(); }
   else endScreen();
 }
 
-function check() {
-  const q = Q[idx]; checked = true;
-  const ok = selected === q.correct;
-  answers[idx] = selected;
+/* alleen bij het nakijken: groen/rood en de uitleg */
+function showCorrection() {
+  const q = Q[idx], mine = answers[idx], ok = mine === q.correct;
   app.querySelectorAll(".opt").forEach((b, j) => {
-    b.disabled = true; b.classList.remove("selected");
+    b.disabled = true;
     if (j === q.correct) b.classList.add("correct");
-    else if (j === selected) b.classList.add("wrong");
+    else if (j === mine) b.classList.add("wrong");
   });
   document.getElementById("fb").innerHTML = `
     <div class="feedback ${ok ? "ok" : "bad"}">
-      <h3>${ok ? "✔ Juist!" : "✘ Niet juist"} <button class="speak" id="sfb" aria-label="Lees de uitleg voor">🔊</button></h3>
-      ${ok ? "" : `<p style="margin:0 0 8px">Het juiste antwoord is <b>${L[q.correct]}</b>.</p>`}
+      <h3>${ok ? "✔ Je antwoord was juist" : "✘ Je antwoord was niet juist"} <button class="speak" id="sfb" aria-label="Lees de uitleg voor">🔊</button></h3>
+      ${ok ? "" : `<p style="margin:0 0 8px">Jij koos <b>${L[mine]}</b>. Het juiste antwoord is <b>${L[q.correct]}</b>.</p>`}
       <b>Uitleg</b>${q.severe ? ' <b style="color:var(--bad)">– zware overtreding</b>' : ""}<br>${q.explanation}
     </div>`;
   document.getElementById("sfb").onclick = readFeedback;
-  const m = document.getElementById("main");
-  m.textContent = idx < Q.length - 1 ? "Volgende vraag →" : "Bekijk je resultaat";
-  m.focus();
-  readFeedback();
 }
 
 function readFeedback() {
   const q = Q[idx], ok = answers[idx] === q.correct, optEls = [...app.querySelectorAll(".opt")];
   const fb = document.getElementById("sfb");
-  play(ok ? [{ src: C.right, el: fb }, { src: q.audio.explanation, el: fb }]
-          : [{ src: C.wrong, el: fb }, { src: q.audio.options[q.correct], el: optEls[q.correct] },
-             { src: q.audio.explanation, el: fb }]);
+  play([{ src: q.audio.number }, { src: q.audio.question, el: document.getElementById("sq") },
+        ...(ok ? [{ src: C.revRight, el: fb }]
+               : [{ src: C.revWrong, el: fb }, { src: q.audio.options[q.correct], el: optEls[q.correct] }]),
+        { src: q.audio.explanation, el: fb }]);
 }
 
 function endScreen() {
-  const score = Q.filter((q, i) => answers[i] === q.correct).length;
-  const wrong = Q.map((q, i) => ({ q, i })).filter(x => answers[x.i] !== x.q.correct);
+  mode = "review";
+  const score = Q.filter((q, i) => answers[i] === q.correct).length, passed = score >= PASS;
+  const firstWrong = Q.findIndex((q, i) => answers[i] !== q.correct);
   app.innerHTML = `
     <div class="card center">
       <h2 style="justify-content:center">Einde van de quiz</h2>
       <div class="big">${score} / ${Q.length}</div>
-      ${wrong.length ? `<div class="review"><b>Deze vragen had je fout:</b><ol>${wrong.map(x =>
-        `<li><a href="#" data-q="${x.i}">Vraag ${x.i + 1}</a>: ${x.q.question}<br>
-         <span style="color:var(--ok)">Juist: ${L[x.q.correct]}. ${x.q.options[x.q.correct]}</span></li>`).join("")}</ol></div>`
-        : "<p>Alles juist. Proficiat!</p>"}
-      <div class="actions"><button class="btn" id="again">↻ Opnieuw beginnen</button></div>
+      <div class="feedback ${passed ? "ok" : "bad"}" style="display:inline-block;font-size:24px;font-weight:700">
+        ${passed ? "✔ Geslaagd! Proficiat!" : `✘ Niet geslaagd – je hebt minstens ${PASS} juiste antwoorden nodig`}</div>
+      <div class="actions">
+        <button class="btn" id="revAll">Alle vragen nakijken</button>
+        ${firstWrong >= 0 ? `<button class="btn secondary" id="revWrong">Begin bij mijn eerste fout</button>` : ""}
+        <button class="btn secondary" id="again">↻ Opnieuw beginnen</button>
+      </div>
+      <div class="review"><b>Overzicht – klik op een vraag om ze na te kijken:</b><ol>${Q.map((q, i) => {
+        const ok = answers[i] === q.correct;
+        return `<li><a href="#" data-q="${i}">${ok ? "✔" : "✘"} Vraag ${i + 1}</a>: ${q.question}
+          ${ok ? "" : `<br><span style="color:var(--bad)">Jij: ${L[answers[i]]}. ${q.options[answers[i]]}</span>
+          <br><span style="color:var(--ok)">Juist: ${L[q.correct]}. ${q.options[q.correct]}</span>`}</li>`;
+      }).join("")}</ol></div>
     </div>`;
-  document.getElementById("again").onclick = () => { idx = 0; answers = []; showQuestion(); };
-  app.querySelectorAll("[data-q]").forEach(a => a.onclick = e => {
-    e.preventDefault(); idx = +a.dataset.q; showQuestion();
-  });
-  play([{ src: C.end }, { src: C.score[score] }]);
+  const go = i => { idx = i; showQuestion(); };
+  document.getElementById("again").onclick = restart;
+  document.getElementById("revAll").onclick = () => go(0);
+  if (firstWrong >= 0) document.getElementById("revWrong").onclick = () => go(firstWrong);
+  app.querySelectorAll("[data-q]").forEach(a => a.onclick = e => { e.preventDefault(); go(+a.dataset.q); });
+  play([{ src: C.end }, { src: C.score[score] }, { src: passed ? C.pass : C.fail }]);
 }
 
 /* ---------- toetsenbord ---------- */
@@ -227,7 +248,7 @@ document.addEventListener("keydown", e => {
   if (n >= 0 && n < Q[idx].options.length) choose(n);
   else if (k >= "1" && k <= "6" && +k <= Q[idx].options.length) choose(+k - 1);
   else if (k === "R") readAll();
-  else if (k === "ENTER" && e.target.id !== "main") { e.preventDefault(); mainAction(); }
+  else if (k === "ENTER" && e.target.tagName !== "BUTTON") { e.preventDefault(); mainAction(); }
 });
 
 startScreen();

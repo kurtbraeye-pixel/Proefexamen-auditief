@@ -85,15 +85,26 @@ for q in quiz:
     })
 
 n = len(quiz)
+PASS = 42  # minimumscore om te slagen
+data["pass"] = PASS
 data["clips"] = {
     "intro": tts("Welkom bij de oefenquiz voor het rijbewijs B. "
                  "Ik lees elke vraag en de antwoorden voor. Kies daarna het juiste antwoord."),
     "choose": tts("Welk antwoord kies je?"),
-    "right": tts("Juist! Goed zo."),
-    "wrong": tts("Jammer, dat is niet juist. Het juiste antwoord is:"),
     "end": tts("Einde van de quiz."),
+    "pass": tts(f"Je bent geslaagd. Proficiat!"),
+    "fail": tts(f"Je bent niet geslaagd. Je moet minstens {PASS} van de {n} vragen juist hebben."),
+    "revRight": tts("Je antwoord was juist."),
+    "revWrong": tts("Je antwoord was niet juist. Het juiste antwoord is:"),
     "score": {str(k): tts(f"Je hebt {k} van de {n} vragen juist.") for k in range(n + 1)},
 }
 (ROOT / "quiz-data.js").write_text(
     "window.QUIZ = " + json.dumps(data, ensure_ascii=False, indent=1) + ";\n", encoding="utf-8")
 print(f"Klaar: {n} vragen.")
+
+# ongebruikte audiobestanden opruimen
+used = set(re.findall(r"audio/([0-9a-f]+\.mp3)", (ROOT / "quiz-data.js").read_text(encoding="utf-8")))
+for f in (ROOT / "audio").glob("*.mp3"):
+    if f.name not in used:
+        f.unlink()
+        print("  verwijderd:", f.name)
